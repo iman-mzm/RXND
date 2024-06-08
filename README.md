@@ -11,13 +11,4 @@ Key Features:
 
 Explore the code, datasets, and detailed analysis in this repository to understand the advancements in neural cryptanalysis presented in our research.
 
-\bibliographystyle{IEEEtran}
-\bibliography{your_bib_file}
 
-% Add the following entry to your .bib file:
-% @misc{ImprovedRelatedKeyDifferential,
-%   author = {JIN-smile},
-%   title = {Improved-Related-key-Differential-based-Neural-Distinguishers},
-%   howpublished = {\url{https://github.com/JIN-smile/Improved-Related-key-Differential-based-Neural-Distinguishers}},
-%   year = {2023}
-% }
