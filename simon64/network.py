@@ -29,7 +29,7 @@ def make_checkpoint(filename):
     return res
 
 def get_dilation_rates():
-    return [16, 8, 4, 2, 1]
+    return [32, 16, 8, 4, 2]
  
 def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=32, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8, se_ratio=16):
     inp = Input(shape=(int(s_groups * num_blocks * word_size * 2),))
@@ -83,140 +83,6 @@ def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=
     out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
     model = Model(inputs=inp, outputs=out)
     return model
-	
-def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=32, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8, se_ratio=16):
-    inp = Input(shape=(int(s_groups * num_blocks * word_size * 2),))
-    rs = Reshape((s_groups, int(num_blocks * word_size * 2)))(inp)
-    dilation_rates = get_dilation_rates()
-    
-    #rs = tf.subtract(rs, 0.5)
-    #rs = tf.divide(rs, 0.5)
-
-    conv01 = Conv1D(num_filters_1, kernel_size=1, padding='same',
-                    kernel_regularizer=l2(reg_param))(rs)
-    conv02 = Conv1D(num_filters_1, kernel_size=2, padding='same',
-                    kernel_regularizer=l2(reg_param))(rs)
-    conv03 = Conv1D(num_filters_1, kernel_size=8, padding='same',
-                    kernel_regularizer=l2(reg_param))(rs)
-    conv = concatenate([conv01, conv02, conv03], axis=-1)
-    conv = BatchNormalization()(conv)
-    conv = Activation('relu')(conv)
-    
-    dense0 = Dense(num_filters_1, kernel_regularizer=l2(reg_param))(conv);
-    dense0 = BatchNormalization()(dense0);
-    conv0 = Activation('relu')(dense0);
-    
-    shortcut = conv0    
-    
-    for dilation_rate in dilation_rates:
-        conv1 = Conv1D(num_filters_2, kernel_size=2, padding='same', dilation_rate=dilation_rate, strides=1, kernel_regularizer=l2(reg_param))(shortcut)
-        conv1 = BatchNormalization()(conv1)
-        conv1 = Activation('relu')(conv1)
-
-        se_input = conv1
-        conv2 = GlobalAveragePooling1D()(se_input)
-        conv2 = Reshape((1, num_filters_1))(conv2)
-        conv2 = Dense(num_filters_1 // se_ratio, activation='relu', use_bias=False)(conv2)
-        conv2 = Dense(num_filters_1, activation='sigmoid', use_bias=False)(conv2)
-        conv2 = multiply([conv2, se_input])
-
-        #conv2 = Conv1D(num_filters_3, kernel_size=1, padding='same', activation='relu', kernel_regularizer=l2(reg_param))(conv2)
-        #conv2 = BatchNormalization()(conv2)
-        
-        shortcut = Add()([shortcut, conv2])
-        
-    flat1 = Flatten()(shortcut)
-    dense0 = dropout(flat1, dropout_value)
-    dense1 = Dense(d1, kernel_regularizer=l2(reg_param))(flat1)
-    dense1 = BatchNormalization()(dense1)
-    dense1 = Activation('relu')(dense1)
-    dense2 = Dense(d2, kernel_regularizer=l2(reg_param))(dense1)
-    dense2 = BatchNormalization()(dense2)
-    dense2 = Activation('relu')(dense2)
-    out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
-    model = Model(inputs=inp, outputs=out)
-    return model
-	
-def make_resnett(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512,d1=64, d2=64, word_size=32, ks=3,depth=5, reg_param=0.0001, final_activation='sigmoid',s_groups = 1,ks_value_1=1,ks_value_2=3,ks_value_3=3,dropout_value=0.8,se_ratio=16):
-  inp = Input(shape=(int(s_groups * num_blocks*word_size * 2),))
-  rs = Reshape((s_groups, int(num_blocks*word_size * 2)))(inp)
-  #rs = Reshape((1, 80))(inp)
-  #perm = Permute((2,1))(rs);
-
-  conv0 = Conv1D(num_filters_1, kernel_size=ks_value_1, padding='same', kernel_regularizer=l2(reg_param))(rs)
-  conv0 = BatchNormalization()(conv0)
-  conv0 = Activation('relu')(conv0)
-  
-  #The two newly added fully connected layers are used to transition to the subsequent convolutions and enhance the model's adaptability
-  dense0 = Dense(num_filters_1, kernel_regularizer=l2(reg_param))(conv0);
-  dense0 = BatchNormalization()(dense0);
-  conv0 = Activation('relu')(dense0);
-  dense0 = Dense(num_filters_1, kernel_regularizer=l2(reg_param))(conv0);
-  dense0 = BatchNormalization()(dense0);
-  conv0 = Activation('relu')(dense0);
-  
-  '''
-  #nonlocal
-  conv_non = non_local_block(conv0, mode='embedded', compression=2)
-  conv0 = Add()([conv0,conv_non])
-  
-  shortcut = conv0;
-
-  se_ratio = 2
-  se_input = shortcut
-  conv2 = GlobalAveragePooling1D()(se_input)
-  conv2 = Reshape((1, num_filters_1))(conv2)
-  conv2 = Dense(num_filters_1 // se_ratio, activation='relu', use_bias=False)(conv2)
-  conv2 = Dense(num_filters_1, activation='sigmoid', use_bias=False)(conv2)
-  shortcut = multiply([conv2, se_input])
-
-  shortcut = Add()([conv0,shortcut])
-  '''
-  
-  shortcut = conv0
-  
-  for i in range(depth):
-    conv1 = Conv1D(num_filters_2, kernel_size=ks_value_2, padding='same', kernel_regularizer=l2(reg_param))(shortcut)
-    conv1 = BatchNormalization()(conv1)
-    conv1 = Activation('relu')(conv1)
-    conv2 = Conv1D(num_filters_3, kernel_size=ks_value_3, padding='same',kernel_regularizer=l2(reg_param))(conv1)
-    conv2 = BatchNormalization()(conv2)
-    conv2 = Activation('relu')(conv2)
-    
-    
-    # SENet_module
-    #se_ratio = 16
-    se_input = conv2
-    conv2 = GlobalAveragePooling1D()(se_input)
-    conv2 = Reshape((1, num_filters_1))(conv2)
-    conv2 = Dense(num_filters_1 // se_ratio, activation='relu', use_bias=False)(conv2)
-    conv2 = Dense(num_filters_1, activation='sigmoid', use_bias=False)(conv2)
-    conv2 = multiply([conv2, se_input])
-    
-    
-    
-    shortcut = Add()([shortcut, conv2])
-  flat1 = Flatten()(shortcut)
-  
-  dense0 = dropout(flat1, dropout_value)
-
-  '''
-  dense0 = Dense(d0, kernel_regularizer=l2(reg_param))(dense0)
-  dense0 = BatchNormalization()(dense0)
-  dense0 = Activation('relu')(dense0)
-  '''
-
-  dense1 = Dense(d1,kernel_regularizer=l2(reg_param))(flat1)
-  dense1 = BatchNormalization()(dense1)
-  dense1 = Activation('relu')(dense1)
-  dense2 = Dense(d2, kernel_regularizer=l2(reg_param))(dense1)
-  dense2 = BatchNormalization()(dense2)
-  dense2 = Activation('relu')(dense2)
-  out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
-  model = Model(inputs=inp, outputs=out)
-  model.summary()
-  return(model)
-
 
 
 def train_one_round(net, X, Y, X_eval, Y_eval, num_epochs, bs, lr, check):

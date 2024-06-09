@@ -29,7 +29,7 @@ def make_checkpoint(filename):
     return res
 
 def get_dilation_rates():
-    return [16, 8, 4, 2, 1]
+    return [32, 16, 8, 4, 2]
 
 def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=32, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8, se_ratio=16):
     inp = Input(shape=(int(s_groups * num_blocks * word_size * 2),))
