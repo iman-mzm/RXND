@@ -59,7 +59,7 @@ def convert_to_binary(arr,s_groups=1):
   return(X)
 
 
-def make_train_data(n, nr, rot=(1, 15), a=(0x0,0x0006), b=(0x0,0x0002), s_groups=1): 
+def make_train_data(n, nr, rot=(1, 0), a=(0x0,0x0006), b=(0x0,0x0002), s_groups=1): 
    
     Y = np.frombuffer(urandom(n), dtype=np.uint8)
     Y = Y & 1

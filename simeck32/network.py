@@ -80,7 +80,224 @@ def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=
     dense2 = Activation('relu')(dense2)
     out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
     model = Model(inputs=inp, outputs=out)
+	model.summary()
+	
     return model
+	
+def get_dilation_ratess(input_size=64):
+    """Helper function to determine the dilation rates of DBitNet given an input_size. """
+    drs = []
+    while input_size >= 8:
+        drs.append(int(input_size / 2 - 1))
+        input_size = input_size // 2
+
+    return drs
+
+def make_resnet_(input_size=64, n_filters=32, n_add_filters=16, num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=16, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8, se_ratio=16):
+  
+  
+    import tensorflow as tf
+    from tensorflow.keras.models import Model
+    from tensorflow.keras.layers import Input, Conv1D, Dense, Dropout, Lambda, concatenate, BatchNormalization, Activation, Add
+    from tensorflow.keras.regularizers import l2
+    
+    dilation_ratess = get_dilation_ratess()
+    d1 = 256 # TODO this can likely be reduced to 64.
+    d2 = 64
+    reg_param = 1e-5
+
+    # define the input shape
+    inputs = Input(shape=(input_size, 1))
+    x = inputs
+
+    # normalize the input data to a range of [-1, 1]:
+    x = tf.subtract(x, 0.5)
+    x = tf.divide(x, 0.5)
+
+    for dilation_rate in dilation_ratess:
+        ### wide-narrow blocks
+        x = Conv1D(filters=n_filters,
+                   kernel_size=2,
+                   padding='valid',
+                   dilation_rate=dilation_rate,
+                   strides=1,
+                   activation='relu')(x)
+        x = BatchNormalization()(x)
+        x_skip = x
+        x = Conv1D(filters=n_filters,
+                   kernel_size=2,
+                   padding='causal',
+                   dilation_rate=1,
+                   activation='relu')(x)
+        x = Add()([x, x_skip])
+        x = BatchNormalization()(x)
+
+        n_filters += n_add_filters
+
+    ### prediction head
+    out = tf.keras.layers.Flatten()(x)
+
+    dense0 = Dense(d1, kernel_regularizer=l2(reg_param))(out);
+    dense0 = BatchNormalization()(dense0);
+    dense0 = Activation('relu')(dense0);
+    dense1 = Dense(d1, kernel_regularizer=l2(reg_param))(dense0);
+    dense1 = BatchNormalization()(dense1);
+    dense1 = Activation('relu')(dense1);
+    dense2 = Dense(d2, kernel_regularizer=l2(reg_param))(dense1);
+    dense2 = BatchNormalization()(dense2);
+    dense2 = Activation('relu')(dense2);
+    out = Dense(1, activation='sigmoid', kernel_regularizer=l2(reg_param))(dense2)
+
+    model = Model(inputs, out)
+    model.summary()
+    
+    return model
+	
+def make_resnet__(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=16, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8,):
+  #Input and preprocessing layers
+  inp = Input(shape=(num_blocks * word_size * 2,));
+  rs = Reshape((2 * num_blocks, word_size))(inp);
+  perm = Permute((2,1))(rs);
+  #add a single residual layer that will expand the data to num_filters channels
+  #this is a bit-sliced layer
+  conv0 = Conv1D(num_filters_1, kernel_size=1, padding='same', kernel_regularizer=l2(reg_param))(perm);
+  conv0 = BatchNormalization()(conv0);
+  conv0 = Activation('relu')(conv0);
+  #add residual blocks
+  shortcut = conv0;
+  for i in range(10):
+    conv1 = Conv1D(num_filters_2, kernel_size=ks, padding='same', kernel_regularizer=l2(reg_param))(shortcut);
+    conv1 = BatchNormalization()(conv1);
+    conv1 = Activation('relu')(conv1);
+    conv2 = Conv1D(num_filters_2, kernel_size=ks, padding='same',kernel_regularizer=l2(reg_param))(conv1);
+    conv2 = BatchNormalization()(conv2);
+    conv2 = Activation('relu')(conv2);
+    shortcut = Add()([shortcut, conv2]);
+  #add prediction head
+  flat1 = Flatten()(shortcut);
+  dense1 = Dense(d1,kernel_regularizer=l2(reg_param))(flat1);
+  dense1 = BatchNormalization()(dense1);
+  dense1 = Activation('relu')(dense1);
+  dense2 = Dense(d2, kernel_regularizer=l2(reg_param))(dense1);
+  dense2 = BatchNormalization()(dense2);
+  dense2 = Activation('relu')(dense2);
+  out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2);
+  model = Model(inputs=inp, outputs=out);
+  model.summary()
+  return(model);
+  
+def make_resnet___(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512,d1=64, d2=64, word_size=16, ks=3,depth=5, reg_param=0.0001, final_activation='sigmoid',s_groups = 1,ks_value_1=1,ks_value_2=3,ks_value_3=3,dropout_value=0.8,se_ratio=16):
+  inp = Input(shape=(int(s_groups * num_blocks*word_size * 2),))
+  rs = Reshape((s_groups, int(num_blocks*word_size * 2)))(inp)
+  #rs = Reshape((1, 80))(inp)
+  #perm = Permute((2,1))(rs);
+
+  conv0 = Conv1D(num_filters_1, kernel_size=ks_value_1, padding='same', kernel_regularizer=l2(reg_param))(rs)
+  conv0 = BatchNormalization()(conv0)
+  conv0 = Activation('relu')(conv0)
+
+  dense0 = Dense(num_filters_1, kernel_regularizer=l2(reg_param))(conv0);
+  dense0 = BatchNormalization()(dense0);
+  conv0 = Activation('relu')(dense0);
+  dense0 = Dense(num_filters_1, kernel_regularizer=l2(reg_param))(conv0);
+  dense0 = BatchNormalization()(dense0);
+  conv0 = Activation('relu')(dense0);
+  
+  '''
+  #nonlocal
+  conv_non = non_local_block(conv0, mode='embedded', compression=2)
+  conv0 = Add()([conv0,conv_non])
+  
+  shortcut = conv0;
+
+  se_ratio = 2
+  se_input = shortcut
+  conv2 = GlobalAveragePooling1D()(se_input)
+  conv2 = Reshape((1, num_filters_1))(conv2)
+  conv2 = Dense(num_filters_1 // se_ratio, activation='relu', use_bias=False)(conv2)
+  conv2 = Dense(num_filters_1, activation='sigmoid', use_bias=False)(conv2)
+  shortcut = multiply([conv2, se_input])
+
+  shortcut = Add()([conv0,shortcut])
+  '''
+  
+  shortcut = conv0
+  
+  for i in range(depth):
+    conv1 = Conv1D(num_filters_2, kernel_size=ks_value_2, padding='same', kernel_regularizer=l2(reg_param))(shortcut)
+    conv1 = BatchNormalization()(conv1)
+    conv1 = Activation('relu')(conv1)
+    conv2 = Conv1D(num_filters_3, kernel_size=ks_value_3, padding='same',kernel_regularizer=l2(reg_param))(conv1)
+    conv2 = BatchNormalization()(conv2)
+    conv2 = Activation('relu')(conv2)
+    
+    
+    # SENet_module
+    #se_ratio = 16
+    se_input = conv2
+    conv2 = GlobalAveragePooling1D()(se_input)
+    conv2 = Reshape((1, num_filters_1))(conv2)
+    conv2 = Dense(num_filters_1 // se_ratio, activation='relu', use_bias=False)(conv2)
+    conv2 = Dense(num_filters_1, activation='sigmoid', use_bias=False)(conv2)
+    conv2 = multiply([conv2, se_input])
+    
+    
+    
+    shortcut = Add()([shortcut, conv2])
+  flat1 = Flatten()(shortcut)
+
+  dense0 = dropout(flat1, dropout_value)
+
+  '''
+  dense0 = Dense(d0, kernel_regularizer=l2(reg_param))(dense0)
+  dense0 = BatchNormalization()(dense0)
+  dense0 = Activation('relu')(dense0)
+  '''
+
+  dense1 = Dense(d1,kernel_regularizer=l2(reg_param))(flat1)
+  dense1 = BatchNormalization()(dense1)
+  dense1 = Activation('relu')(dense1)
+  dense2 = Dense(d2, kernel_regularizer=l2(reg_param))(dense1)
+  dense2 = BatchNormalization()(dense2)
+  dense2 = Activation('relu')(dense2)
+  out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
+  model = Model(inputs=inp, outputs=out)
+  model.summary()
+  return(model)
+  
+
+### FLOPs ###
+#Create the model
+model = make_resnet()
+
+#Calculate FLOPs using TensorFlow profiler
+from tensorflow.python.framework.convert_to_constants import convert_variables_to_constants_v2
+import tensorflow.python.keras.backend as K
+
+#Define input shape based on model input
+inp_shape = model.input_shape
+inp_dtype = model.input.dtype
+
+#Convert Keras model to ConcreteFunction
+full_model = tf.function(lambda x: model(x))
+concrete_function = full_model.get_concrete_function(
+[tf.TensorSpec([1] + list(inp_shape[1:]), inp_dtype)])
+
+#Get frozen ConcreteFunction
+frozen_func = convert_variables_to_constants_v2(concrete_function)
+frozen_func.graph.as_graph_def()
+
+#Calculate FLOPs
+run_meta = tf.compat.v1.RunMetadata()
+opts = tf.compat.v1.profiler.ProfileOptionBuilder.float_operation()
+
+#Optional: save printed results to file
+flops = tf.compat.v1.profiler.profile(graph=frozen_func.graph, run_meta=run_meta, cmd='scope', options=opts)
+flops = tf.compat.v1.profiler.profile(graph=frozen_func.graph, run_meta=run_meta, options=opts)
+
+print(f"FLOPs: {flops.total_float_ops / 10 ** 9:.03} G")
+
+
 
 def train_one_round(net, X, Y, X_eval, Y_eval, num_epochs, bs, lr, check):
     """Train the model for one round and return the training history."""

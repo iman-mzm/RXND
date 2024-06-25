@@ -41,9 +41,11 @@ def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=
 
     conv01 = Conv1D(num_filters_1, kernel_size=1, padding='same',
                     kernel_regularizer=l2(reg_param))(rs)
-    conv02 = Conv1D(num_filters_1, kernel_size=5, padding='same',
+    conv02 = Conv1D(num_filters_1, kernel_size=2, padding='same',
                     kernel_regularizer=l2(reg_param))(rs)
-    conv = concatenate([conv01, conv02], axis=-1)
+	conv03 = Conv1D(num_filters_1, kernel_size=8, padding='same',
+                    kernel_regularizer=l2(reg_param))(rs)
+    conv = concatenate([conv01, conv02, conv03], axis=-1)
     conv = BatchNormalization()(conv)
     conv = Activation('relu')(conv)
     
