@@ -10,8 +10,6 @@ Key Features:
 - Support for both SIMON32/64 and SIMECK32/64 ciphers, with scalability to larger variants.
 - New support for SIMON48/96 and SIMECK48/96 ciphers.
 
-Explore the code, datasets, and detailed analysis in this repository to understand the advancements in neural cryptanalysis presented in our research.
-
 ## Prerequisites
 Ensure you have the following dependencies installed:
 - Python 3.x
@@ -55,6 +53,6 @@ To start the training process for the RX distinguisher:
 - `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
 
 ## Additional Information
-- The source code for the comparisons and further details on the experiments can be found in the respective directories. For instance, the code used for comparisons in the SIMECK32/64 cipher can be found in the `simeck32/` directory in this repository.
+- The source code for comparing models in terms of the number of parameters and FLOPs can be found in the `network.py` script in the `simeck32/` directory. By selecting different models in this script, you can obtain and compare their parameter counts and FLOPs.
 
-Explore the repository to understand the significant advancements and contributions made in the field of neural cryptanalysis through our research.
+Explore the repository to gain insights into our contributions and advancements in the field of neural cryptanalysis.
