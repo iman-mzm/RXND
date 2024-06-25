@@ -1,4 +1,4 @@
-RXND: Rotational-XOR Neural Distinguisher for Cryptanalysis of AND-RX Block Ciphers
+# **RXND: Rotational-XOR Neural Distinguisher for Cryptanalysis of AND-RX Block Ciphers**
 
 This repository contains the code and results for the research on RXND, a novel neural distinguisher designed to enhance the cryptanalysis of AND-RX block ciphers such as SIMON and SIMECK. The project leverages deep learning techniques and innovative data generation methods to improve the accuracy and efficiency of distinguishing ciphertexts.
 
@@ -10,5 +10,46 @@ Key Features:
 - Support for both SIMON32/64 and SIMECK32/64 ciphers, with scalability to larger variants.
 
 Explore the code, datasets, and detailed analysis in this repository to understand the advancements in neural cryptanalysis presented in our research.
+
+## Prerequisites
+Ensure you have the following dependencies installed:
+- Python 3.x
+- Tensorflow-gpu 2.x
+- numpy
+- matplotlib
+- pandas
+
+## Installation
+
+1. **Clone the Repository:**
+    ```bash
+    git clone https://github.com/iman-mzm/RXND.git
+    ```
+
+2. **Navigate to the Desired Cipher Directory:**
+    Change the directory to the folder of the desired cipher. For example, for `simeck32`:
+    ```bash
+    cd RXND/simeck32
+    ```
+
+## Running the Script
+To start the training process for the RX distinguisher:
+
+1. **Run the Main Script:**
+    Execute the `main.py` script in the chosen cipher directory:
+    ```bash
+    python main.py
+    ```
+
+## Notes
+- The script will initiate the training process and output the progress and results to the console.
+- Ensure that you adjust any parameters in the `main.py` script to suit your specific requirements before running the script.
+
+## Directory Structure
+- `simeck32/` : Contains scripts and data related to the `SIMECK32` cipher.
+- `simeck64/` : Contains scripts and data related to the `SIMECK64` cipher.
+- `simon32/`  : Contains scripts and data related to the `SIMON32` cipher.
+- `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
+
 
 
