@@ -8,7 +8,6 @@ Key Features:
 - Optimal selection logic for RX translations and rotational offset parameters.
 - Experimental results demonstrating improved accuracy and round coverage.
 - Support for both SIMON32/64 and SIMECK32/64 ciphers, with scalability to larger variants.
-- New support for SIMON48/96 and SIMECK48/96 ciphers.
 
 ## Prerequisites
 Ensure you have the following dependencies installed:
