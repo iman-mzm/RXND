@@ -1,6 +1,6 @@
-# **RXND: Rotational-XOR Neural Distinguisher for Cryptanalysis of AND-RX Block Ciphers**
+# **RXND: Rotational-XOR Neural Distinguisher for Cryptanalysis of SIMON-Like Block Ciphers**
 
-This repository contains the code and results for the research on RXND, a novel neural distinguisher designed to enhance the cryptanalysis of AND-RX block ciphers such as SIMON and SIMECK. The project leverages deep learning techniques and innovative data generation methods to improve the accuracy and efficiency of distinguishing ciphertexts.
+This repository contains the code and results for the research on RXND, a novel neural distinguisher designed to enhance the cryptanalysis of SIMON-Like block ciphers such as SIMON and SIMECK. The project leverages deep learning techniques and innovative data generation methods to improve the accuracy and efficiency of distinguishing ciphertexts.
 
 Key Features:
 - Implementation of RX Neural Distinguisher (RXND) for SIMON-Like block ciphers.
@@ -43,6 +43,18 @@ To start the training process for the RX distinguisher:
 - The script will initiate the training process and output the progress and results to the console.
 - Ensure that you adjust any parameters in the `main.py` script to suit your specific requirements before running the script.
 
+### Evaluating the Trained Model
+After the training is complete, you can evaluate the model using the `eval.py` script.
+
+2. **Run the Evaluation Script:**
+    Execute the `eval.py` script to evaluate the trained model.
+    ```bash
+    python eval.py
+    ```
+
+    - The script will load the trained distinguisher and evaluate it using the specified parameters.
+    - Results of the evaluation will be output to the console.
+   
 ## Directory Structure
 - `simeck32/` : Contains scripts and data related to the `SIMECK32` cipher.
 - `simeck48/` : Contains scripts and data related to the `SIMECK48` cipher.
