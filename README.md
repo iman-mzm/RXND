@@ -50,6 +50,7 @@ To start the training process for the RX distinguisher:
 - `simon32/`  : Contains scripts and data related to the `SIMON32` cipher.
 - `simon48/`  : Contains scripts and data related to the `SIMON48` cipher.
 - `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
+- `simon128/`  : Contains scripts and data related to the `SIMON128` cipher.
 
 ## Additional Information
 - The source code for comparing models in terms of the number of parameters and FLOPs can be found in the `network.py` script in the `simeck32/` directory. By selecting different models in this script, you can obtain and compare their parameter counts and FLOPs.
