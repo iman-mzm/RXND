@@ -3,7 +3,7 @@
 This repository contains the code and results for the research on RXND, a novel neural distinguisher designed to enhance the cryptanalysis of AND-RX block ciphers such as SIMON and SIMECK. The project leverages deep learning techniques and innovative data generation methods to improve the accuracy and efficiency of distinguishing ciphertexts.
 
 Key Features:
-- Implementation of RX Neural Distinguisher (RXND) for AND-RX block ciphers.
+- Implementation of RX Neural Distinguisher (RXND) for SIMON-Like block ciphers.
 - Novel data generation method based on multiple RX input differences.
 - Optimal selection logic for RX translations and rotational offset parameters.
 - Experimental results demonstrating improved accuracy and round coverage.
