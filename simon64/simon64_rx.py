@@ -110,7 +110,7 @@ def convert_to_binary(arr,s_groups=1):
   X = X.transpose() 
   return(X)
   
-def make_train_data(n, rounds, rot=(1, 0), a=(0x0,0x6), b=(0x0,0x2), s_groups=1):
+def make_train_data(n, rounds, rot=(1, 0), a=(0x0,0x6), b=(0x0,0x2000000), s_groups=1):
     Y = np.frombuffer(urandom(n), dtype=np.uint8)
     Y = Y & 1
     key = np.frombuffer(urandom(16 * n), dtype=np.uint32).reshape(4, -1)
