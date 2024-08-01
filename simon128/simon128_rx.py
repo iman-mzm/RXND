@@ -103,15 +103,15 @@ def convert_to_binary(arr,s_groups=1):
   X = X.transpose() 
   return(X)
   
-def make_train_data(n, nr, rot=(1, 0), a=(0x0,0x2), b=(0x0,0x4), s_groups=1): 
+def make_train_data(n, nr, rot=(1, 0), a=(0x6,0x0), b=(0x0,0x8), s_groups=1): 
    
     Y = np.frombuffer(urandom(n), dtype=np.uint8)
     Y = Y & 1
     num_rand_samples = np.sum(Y==0)
 
     key = np.frombuffer(urandom(32 * n), dtype=np.uint64).reshape(4, -1) 
-    key0 = np.array([rol(key[0], rot[0]), rol(key[1], rot[0]), rol(key[2], rot[0]), rol(key[3], rot[0]) ^ a[1]], dtype=np.uint64)
-    key1 = np.array([rol(key[0], rot[1]), rol(key[1], rot[1]), rol(key[2], rot[1]), rol(key[3], rot[1]) ^ b[1]], dtype=np.uint64)
+    key0 = np.array([rol(key[0], rot[0]), rol(key[1], rot[0]), rol(key[2], rot[0]), rol(key[3], rot[0]) ^ a[0]], dtype=np.uint64)
+    key1 = np.array([rol(key[0], rot[1]), rol(key[1], rot[1]), rol(key[2], rot[1]), rol(key[3], rot[1]) ^ b[0]], dtype=np.uint64)
 
     keys = expand_key_simon(key, nr)
     keys0 = expand_key_simon(key0, nr)
