@@ -128,7 +128,7 @@ def test_vector():
                       
 test_vector()
 
-def make_train_data(n, nr, rot=(1, 0), a=(0x0,0x6), b=(0x0,0x2), s_groups=1): 
+def make_train_data(n, nr, rot=(1, 0), a=(0x0,0x6), b=(0x0,0x10000), s_groups=1): 
    
     Y = np.frombuffer(urandom(n), dtype=np.uint8)
     Y = Y & 1
