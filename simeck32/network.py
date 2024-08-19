@@ -80,7 +80,7 @@ def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=
     dense2 = Activation('relu')(dense2)
     out = Dense(num_outputs, activation=final_activation, kernel_regularizer=l2(reg_param))(dense2)
     model = Model(inputs=inp, outputs=out)
-	model.summary()
+    model.summary()
 	
     return model
 	
