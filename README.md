@@ -7,7 +7,7 @@ Key Features:
 - Novel data generation method based on multiple RX input differences.
 - Optimal selection logic for RX translations and rotational offset parameters.
 - Experimental results demonstrating improved accuracy and round coverage.
-- Support for both SIMON32/64 and SIMECK32/64 ciphers, with scalability to larger variants.
+- Support for both SIMON and SIMECK ciphers, with scalability to other AND-RX ciphers.
 
 ## Prerequisites
 Ensure you have the following dependencies installed:
@@ -62,6 +62,7 @@ After the training is complete, you can evaluate the model using the `eval.py` s
 - `simon32/`  : Contains scripts and data related to the `SIMON32` cipher.
 - `simon48/`  : Contains scripts and data related to the `SIMON48` cipher.
 - `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
+- `simon96/`  : Contains scripts and data related to the `SIMON96` cipher.
 - `simon128/`  : Contains scripts and data related to the `SIMON128` cipher.
 
 ## Additional Information
