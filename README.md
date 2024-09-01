@@ -25,9 +25,9 @@ Ensure you have the following dependencies installed:
     ```
 
 2. **Navigate to the Desired Cipher Directory:**
-    Change the directory to the folder of the desired cipher. For example, for `simeck32`:
+    Change the directory to the folder of the desired cipher. For example, for `simon96`:
     ```bash
-    cd RXND/simeck32
+    cd RXND/simon96
     ```
 
 ## Running the Script
