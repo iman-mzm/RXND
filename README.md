@@ -25,7 +25,7 @@ Ensure you have the following dependencies installed:
     ```
 
 2. **Navigate to the Desired Cipher Directory:**
-    Change the directory to the folder of the desired cipher. For example, for `simon96`:
+    Change the directory to the folder of the desired cipher. For example, for `simon96/96`:
     ```bash
     cd RXND/simon96
     ```
