@@ -28,7 +28,7 @@ def make_checkpoint(filename):
     res = ModelCheckpoint(filename, monitor='val_loss', save_best_only=True)
     return res
 
-def get_dilation_rates(input_size=192):
+def get_dilation_ratess(input_size=192):
     drs = []
     while input_size >= 8:
         drs.append(int(input_size / 2 - 1))
@@ -36,8 +36,8 @@ def get_dilation_rates(input_size=192):
 
     return drs
   
-#def get_dilation_rates():
- #   return [48, 24, 12, 6, 2, 1]
+def get_dilation_rates():
+    return [48, 24, 12, 6, 2, 1]
                     
 def make_resnet(num_blocks=2, num_filters_1=32, num_filters_2=32, num_filters_3=32, num_outputs=1, d0=512, d1=64, d2=64, word_size=48, ks=3, depth=5, reg_param=0.0001, final_activation='sigmoid', s_groups=1, ks_value_1=1, ks_value_2=3, ks_value_3=3, dropout_value=0.8, se_ratio=16):
     inp = Input(shape=(int(s_groups * num_blocks * word_size * 2),))
