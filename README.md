@@ -60,7 +60,7 @@ After the training is complete, you can evaluate the model using the `eval.py` s
 - `simeck48/` : Contains scripts and data related to the `SIMECK48` cipher.
 - `simeck64/` : Contains scripts and data related to the `SIMECK64` cipher.
 - `simon32/`  : Contains scripts and data related to the `SIMON32` cipher.
-- `simon48/`  : Contains scripts and data related to the `SIMON48` cipher.
+- `simon48/`  : Contains scripts and data related to the `SIMON48/72` and `SIMON48/96` ciphers.
 - `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
 - `simon96/`  : Contains scripts and data related to the `SIMON96` cipher.
 - `simon128/`  : Contains scripts and data related to the `SIMON128` cipher.
