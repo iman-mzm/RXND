@@ -88,7 +88,7 @@ def evaluate():
     plt.ylim(0.4, 1)
     plt.grid(True)
     
-    # Save the figure with high resolution for the paper
+    # Save the figure
     plt.savefig("wrong_key_accuracy_comparison.png", dpi=300, bbox_inches='tight')
     
     # Show the plot
