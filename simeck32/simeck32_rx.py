@@ -301,7 +301,7 @@ def make_fixedkey_data(n, rounds, fixed_key, rot=(1, 0), a=(0x0, 0x2), b=(0x0, 0
     return XT, Y
 
 
-def check_testvector_32():#用于验证算法的正确性
+def check_testvector_32():
      #key= (0x1918,0x1110,0x0908,0x0100)
      key = (0x1918, 0x1110, 0x0908, 0x0100)
      pt = (0x6565, 0x6877)
