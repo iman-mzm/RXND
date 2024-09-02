@@ -67,5 +67,6 @@ After the training is complete, you can evaluate the model using the `eval.py` s
 
 ## Additional Information
 - The source code for comparing models in terms of the number of parameters and FLOPs can be found in the `network.py` script in the `simeck32/` directory. By selecting different models in this script, you can obtain and compare their parameter counts and FLOPs.
+- The `eval.py` and `test_randomkeys.py` scripts in the `simon32` and `simeck32` folders are related to key recovery tests with correct and incorrect keys, respectively.
 
 Explore the repository to gain insights into our contributions and advancements in the field of neural cryptanalysis.
