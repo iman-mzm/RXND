@@ -14,8 +14,8 @@ def evaluate_model():
     round_number = 16  
     test_samples = 10**6 * 2  
     s_groups = 8  
-    num_trials = 100  # تعداد تکرار برای 100 کلید صحیح مختلف
-    batch_size = 30000  # تعداد نمونه‌هایی که در هر مرحله به مدل داده می‌شود
+    num_trials = 100 
+    batch_size = 30000 
 
     # Variable to store accuracy for each key
     accuracies = []
