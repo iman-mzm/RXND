@@ -1,6 +1,6 @@
 # Two-Relation Rotational-XOR Neural Distinguishers (RXND)
 
-This repository contains the research implementation accompanying the paper **"Two-Relation Rotational-XOR Neural Distinguishers for Lightweight Block Ciphers"** by Iman Mirzaali Mazandarani, Nasour Bagheri, and Sadegh Sadeghi.
+This repository contains the research implementation accompanying the paper **"Two-Relation Rotational-XOR Neural Distinguishers for Lightweight Block Ciphers"**.
 
 ## Overview
 
