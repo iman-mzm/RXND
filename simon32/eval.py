@@ -5,6 +5,7 @@ from tensorflow.keras.models import load_model
 import matplotlib.pyplot as plt
 import gc
 
+
 def evaluate_model():
     # Load the trained model
     model_path = './freshly_trained_nets/best14depth5.h5'
