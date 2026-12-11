@@ -2,6 +2,7 @@ import simon96_rx as sp
 import numpy as np
 from tensorflow.keras.models import load_model
 
+
 def evaluate_model():
     # Load the trained model
     model_path = './freshly_trained_nets/best17depth5.h5'
