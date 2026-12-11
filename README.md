@@ -1,72 +1,51 @@
-# **RXND: Rotational-XOR Neural Distinguisher for Cryptanalysis of SIMON-Like Block Ciphers**
+# Two-Relation Rotational-XOR Neural Distinguishers (RXND)
 
-This repository contains the code and results for the research on RXND, a novel neural distinguisher designed to enhance the cryptanalysis of SIMON-Like block ciphers such as SIMON and SIMECK. The project leverages deep learning techniques and innovative data generation methods to improve the accuracy and efficiency of distinguishing ciphertexts.
+This repository contains the research implementation accompanying the paper **"Two-Relation Rotational-XOR Neural Distinguishers for Lightweight Block Ciphers"** by Iman Mirzaali Mazandarani, Nasour Bagheri, and Sadegh Sadeghi.
 
-Key Features:
-- Implementation of RX Neural Distinguisher (RXND) for SIMON-Like block ciphers.
-- Novel data generation method based on multiple RX input differences.
-- Optimal selection logic for RX translations and rotational offset parameters.
-- Experimental results demonstrating improved accuracy and round coverage.
-- Support for both SIMON and SIMECK ciphers, with scalability to other AND-RX ciphers.
+## Overview
 
-## Prerequisites
-Ensure you have the following dependencies installed:
-- Python 3.x
-- Tensorflow-gpu 2.x
-- numpy
-- matplotlib
-- pandas
+The proposed framework combines:
 
-## Installation
+- Two-relation Rotational-XOR (RX) learning in the related-key setting.
+- Compact, cipher-specific RX feature extraction.
+- A computationally efficient, rotation-aware neural architecture.
+- Multi-pair input representation.
+- Experimental evaluation across multiple lightweight block cipher families.
 
-1. **Clone the Repository:**
-    ```bash
-    git clone https://github.com/iman-mzm/RXND.git
-    ```
+## Supported Ciphers
 
-2. **Navigate to the Desired Cipher Directory:**
-    Change the directory to the folder of the desired cipher. For example, for `simon96/96`:
-    ```bash
-    cd RXND/simon96
-    ```
+| Family | Variants |
+|---|---|
+| SIMON | SIMON32/64, SIMON48/72, SIMON48/96, SIMON64/128, SIMON96/96, SIMON128/256 |
+| SIMECK | SIMECK32, SIMECK48, SIMECK64 |
+| SAND | SAND-64, SAND-128 |
 
-## Running the Script
-To start the training process for the RX distinguisher:
+## Repository Structure
 
-1. **Run the Main Script:**
-    Execute the `main.py` script in the chosen cipher directory:
-    ```bash
-    python main.py
-    ```
+Each cipher-specific directory contains the corresponding cipher implementation, data-generation routines, neural network architecture, training scripts, and evaluation scripts.
 
-## Notes
-- The script will initiate the training process and output the progress and results to the console.
-- Ensure that you adjust any parameters in the `main.py` script to suit your specific requirements before running the script.
+| File | Description |
+|---|---|
+| `main.py` | Experimental configuration |
+| `train.py` | Model training |
+| `network.py` | Neural network architectures |
+| `*_rx.py` | Cipher implementation and RX data generation |
+| `eval.py` | Model evaluation |
 
-### Evaluating the Trained Model
-After the training is complete, you can evaluate the model using the `eval.py` script.
+Additional experimental results and figures are provided in the corresponding directories.
 
-2. **Run the Evaluation Script:**
-    Execute the `eval.py` script to evaluate the trained model.
-    ```bash
-    python eval.py
-    ```
+## Experimental Environment
 
-    - The script will load the trained distinguisher and evaluate it using the specified parameters.
-    - Results of the evaluation will be output to the console.
-   
-## Directory Structure
-- `simeck32/` : Contains scripts and data related to the `SIMECK32` cipher.
-- `simeck48/` : Contains scripts and data related to the `SIMECK48` cipher.
-- `simeck64/` : Contains scripts and data related to the `SIMECK64` cipher.
-- `simon32/`  : Contains scripts and data related to the `SIMON32` cipher.
-- `simon48/`  : Contains scripts and data related to the `SIMON48/72` and `SIMON48/96` ciphers.
-- `simon64/`  : Contains scripts and data related to the `SIMON64` cipher.
-- `simon96/`  : Contains scripts and data related to the `SIMON96` cipher.
-- `simon128/`  : Contains scripts and data related to the `SIMON128` cipher.
+- Python 3.9.19
+- TensorFlow 2.10
+- NumPy
+- Matplotlib
+- Pandas
+- Ubuntu 20.04.4 LTS
+- NVIDIA GeForce RTX 3090
 
-## Additional Information
-- The source code for comparing models in terms of the number of parameters and FLOPs can be found in the `network.py` script in the `simeck32/` directory. By selecting different models in this script, you can obtain and compare their parameter counts and FLOPs.
-- The `eval.py` and `test_randomkeys.py` scripts in the `simon32` and `simeck32` folders are related to key recovery tests with correct and incorrect keys, respectively.
+## Citation
 
-Explore the repository to gain insights into our contributions and advancements in the field of neural cryptanalysis.
+If you use this repository in your research, please cite the accompanying paper:
+
+Iman Mirzaali Mazandarani, Nasour Bagheri, and Sadegh Sadeghi, "Two-Relation Rotational-XOR Neural Distinguishers for Lightweight Block Ciphers."
