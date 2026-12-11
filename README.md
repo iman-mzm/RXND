@@ -44,8 +44,3 @@ Additional experimental results and figures are provided in the corresponding di
 - Ubuntu 20.04.4 LTS
 - NVIDIA GeForce RTX 3090
 
-## Citation
-
-If you use this repository in your research, please cite the accompanying paper:
-
-Iman Mirzaali Mazandarani, Nasour Bagheri, and Sadegh Sadeghi, "Two-Relation Rotational-XOR Neural Distinguishers for Lightweight Block Ciphers."
